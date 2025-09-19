@@ -1,0 +1,77 @@
+<div class="container mt-3">
+  <div class="card shadow">
+    <div class="card-body">
+      <h2 class="card-title mb-3">Cadastro de Produtos</h2>
+      <p class="card-text">Preencha os campos para incluir um produto.</p>
+      <hr />
+    
+      @if(mensagemSucesso()){
+        <div class="alert alert-success">
+            <strong>{{ mensagemSucesso() }}</strong>
+        </div>
+      }
+      @if(mensagemErro()){
+        <div class="alert alert-danger">
+            <strong>{{ mensagemErro() }}</strong>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <label class="form-label">Nome:</label>
+          <input type="text" formControlName="nome" class="form-control"
+            placeholder="Digite o nome do produto aqui" />
+          @if(form.get('nome')?.touched){
+            <div class="text-danger">
+              @if(form.get('nome')?.hasError('required')){
+                <span>
+                    Por favor, preencha o nome do produto.
+                </span>
+              }
+              @if(form.get('nome')?.hasError('maxlength')){
+                <span>
+                  Por favor, informe o nome do produto com no máximo 100 caracteres.
+                </span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Preço:</label>
+          <input type="text" formControlName="preco" class="form-control"
+            placeholder="Digite o preco do produto aqui" />
+          @if(form.get('preco')?.touched){
+            <div class="text-danger">
+              @if(form.get('preco')?.hasError('required')){
+                <span>
+                    Por favor, preencha o preço do produto.
+                </span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Quantidade:</label>
+          <input type="text" formControlName="quantidade" class="form-control"
+            placeholder="Digite a quantidade do produto aqui" />
+          @if(form.get('quantidade')?.touched){
+            <div class="text-danger">
+              @if(form.get('quantidade')?.hasError('required')){
+                <span>
+                    Por favor, preencha a quantidade do produto.
+                </span>
+              }
+            </div>
+          }
+        </div>
+
+        <button type="submit" [disabled]="form.invalid" class="btn btn-primary">
+          Realizar Cadastro
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

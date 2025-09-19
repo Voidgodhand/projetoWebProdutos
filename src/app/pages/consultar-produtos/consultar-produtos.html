@@ -1,0 +1,39 @@
+<div class="container mt-3">
+  <div class="card shadow">
+    <div class="card-body">
+      <h2 class="card-title mb-3">Consulta de Produtos</h2>
+      <p class="card-text">Listagem de produtos cadastrados.</p>
+      <hr />
+
+      <table class="table table-sm table-responsive">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+            <th>Data e hora de cadastro</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(p of produtos; track p.id) {
+            <tr>
+                <td>{{ p.nome }}</td>
+                <td>{{ p.preco}}</td>
+                <td>{{ p.quantidade }}</td>
+                <td>{{ p.dataHoraCadastro | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+                
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="6">
+              Quantidade de produtos: {{ produtos.length }}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+        
+    </div>
+  </div>
+</div>
